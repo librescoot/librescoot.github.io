@@ -116,4 +116,6 @@ With Librescoot 1.4.3, the dashboard downloads just the changes to maps and rout
 
 On scooters with two batteries, the second pack can now join the first while the scooter is ready to drive. The scooter must be stationary for at least five seconds with the throttle released, and the pack voltages must be close enough. In standby, the scooter stops polling the motion sensor. When the alarm is armed, the sensor still signals movement on its own.
 
+[Librescoot 1.4.4](https://github.com/librescoot/librescoot/releases/tag/v1.4.4) prepares your scooter for more compact update packages: from the next release on, full updates are about a quarter smaller. A deeply discharged battery no longer keeps a healthy one in the other slot from powering the scooter, and a faulty battery next to a working one is checked only every 30 minutes so it can sleep. If the internal USB link to the dashboard fails to come up, the serial backup link now starts as well. With seatbox-on-unlock enabled, the seatbox stays shut when unlocking puts the scooter straight into ready to drive.
+
 For 1.4.4, an illustrated [Rider's Manual (A5 PDF, 46 pages)](/downloads/1.4.4/librescoot-riders-manual-en-1.4.4.pdf) is also available to download or print.

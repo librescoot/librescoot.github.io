@@ -116,4 +116,6 @@ Mit Librescoot 1.4.3 lädt der Tacho für Karten und Routingdaten nur die Änder
 
 Bei zwei Fahrakkus kann der zweite jetzt auch in Fahrbereitschaft zugeschaltet werden: Dazu muss der Roller mit losgelassenem Gasgriff mindestens fünf Sekunden stillstehen, und die Akkuspannungen müssen zueinander passen. Im Standby entfällt das ständige Abfragen des Bewegungssensors. Bei scharfem Alarm meldet der Sensor Bewegungen weiterhin selbst.
 
+[Librescoot 1.4.4](https://github.com/librescoot/librescoot/releases/tag/v1.4.4) bereitet den Roller auf kompaktere Update-Pakete vor: Ab der nächsten Version sind vollständige Updates etwa ein Viertel kleiner. Ein tiefentladener Fahrakku hält einen gesunden Akku im anderen Fach nicht mehr davon ab, den Roller zu versorgen, und ein defekter Akku neben einem funktionierenden wird nur noch alle 30 Minuten abgefragt, damit er schlafen kann. Kommt die interne USB-Verbindung zum Tacho nicht zustande, startet jetzt auch die serielle Ersatzverbindung. Ist das Öffnen der Sitzbank beim Entsperren aktiv, bleibt sie zu, wenn der Roller dabei direkt fahrbereit wird.
+
 Passend zu 1.4.4 gibt es das illustrierte [Fahrerhandbuch als A5-PDF](/downloads/1.4.4/librescoot-fahrerhandbuch-1.4.4.pdf) (46 Seiten, Deutsch) zum Herunterladen oder Ausdrucken.
