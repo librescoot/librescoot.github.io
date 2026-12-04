@@ -65,6 +65,14 @@ jobs:
       - name: Check internal links
         run: .github/check-internal-links.py _site
 
+  # Reads the docs sources and the GitHub API, not the built site, so it runs
+  # beside the build instead of after it.
+  settings-keys:
+    name: Check documented settings keys
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
       - name: Check documented settings keys against the shipped schema
         run: .github/check-docs-settings-keys.sh
         env:
