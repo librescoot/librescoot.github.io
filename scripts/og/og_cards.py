@@ -8,6 +8,7 @@ Brand artwork lives in assets/ next to this file, fonts are the site's own
 woff2 files (converted to TTF at first use, Pillow cannot read woff2).
 """
 
+import functools
 import os
 import tempfile
 
@@ -54,6 +55,18 @@ FONT_CACHE = {}
 WORD_FRAC = None
 
 
+@functools.lru_cache(maxsize=None)
+def artwork(path):
+    """Brand artwork, decoded once. The result is shared: never modify it."""
+    return Image.open(path).convert("RGBA")
+
+
+@functools.lru_cache(maxsize=None)
+def artwork_sized(path, h):
+    img = artwork(path)
+    return img.resize((round(h * img.width / img.height), h), Image.LANCZOS)
+
+
 def font(name, px, weight=None):
     key = (name, px, weight)
     if key not in FONT_CACHE:
@@ -64,6 +77,12 @@ def font(name, px, weight=None):
             except Exception:
                 pass
     return FONT_CACHE[key]
+
+
+def prepare_fonts():
+    """Convert the fonts up front, so parallel renderers only ever read them."""
+    for name in (F_TITLE, F_BODY, F_MONO):
+        _ttf(name)
 
 
 def _ttf(name):
@@ -89,7 +108,7 @@ def word_frac():
     """Where the word starts in the lockup: after the flame and its gap."""
     global WORD_FRAC
     if WORD_FRAC is None:
-        img = Image.open(WORDMARK).convert("RGBA")
+        img = artwork(WORDMARK)
         a = img.getchannel("A")
         cols = [any(a.getpixel((x, y)) > 8 for y in range(0, img.height, 2))
                 for x in range(img.width)]
@@ -202,27 +221,20 @@ def tinted(img, alpha):
 def draw_mark_hung(base, col_x, y, h):
     """Combined mark with its word aligned to the text column; the flame
     hangs left into the margin."""
-    img = Image.open(WORDMARK).convert("RGBA")
-    w = round(h * img.width / img.height)
-    paste_rgba(base, img.resize((w, h), Image.LANCZOS), (col_x - round(w * word_frac()), y))
+    img = artwork_sized(WORDMARK, h)
+    paste_rgba(base, img, (col_x - round(img.width * word_frac()), y))
 
 
 def draw_wordmark_only(base, x, y, h):
-    img = Image.open(WORDMARK_ONLY).convert("RGBA")
-    w = round(h * img.width / img.height)
-    paste_rgba(base, img.resize((w, h), Image.LANCZOS), (x, y))
+    paste_rgba(base, artwork_sized(WORDMARK_ONLY, h), (x, y))
 
 
 def draw_flame_glow(base, x, y, h):
-    img = Image.open(FLAME_GLOW).convert("RGBA")
-    w = round(h * img.width / img.height)
-    paste_rgba(base, img.resize((w, h), Image.LANCZOS), (x, y))
+    paste_rgba(base, artwork_sized(FLAME_GLOW, h), (x, y))
 
 
 def draw_flame_watermark(base, x, y, h, op):
-    img = Image.open(FLAME).convert("RGBA")
-    w = round(h * img.width / img.height)
-    paste_rgba(base, tinted(img.resize((w, h), Image.LANCZOS), op), (x, y))
+    paste_rgba(base, tinted(artwork_sized(FLAME, h), op), (x, y))
 
 
 def paste_media(img, media_path, box, pad, radius=18, glow=True):
@@ -260,7 +272,7 @@ def hero(spec):
     P = HERO
     img, d = new_canvas(BG)
     fh = min(P["flame_h"], int(H * 0.8))  # flame never overruns the card
-    gimg = Image.open(FLAME_GLOW).convert("RGBA")
+    gimg = artwork(FLAME_GLOW)
     s = fh / gimg.height
     cb = gimg.convert("L").point(lambda v: 255 if v >= 30 else 0).getbbox()
     gy = round((H - (cb[1] + cb[3]) * s) / 2)   # centre the visible artwork
@@ -288,18 +300,18 @@ def minimal(variant="mark"):
     img, d = new_canvas(BG)
     if variant == "mark":
         mh = min(MINIMAL["mark_h"], int(H * 0.8))
-        m = Image.open(WORDMARK).convert("RGBA")
-        mw = round(mh * m.width / m.height)
+        m = artwork_sized(WORDMARK, mh)
+        mw = m.width
         my = (H - mh) // 2 - 30
-        paste_rgba(img, m.resize((mw, mh), Image.LANCZOS), ((W - mw) // 2, my))
+        paste_rgba(img, m, ((W - mw) // 2, my))
         url_line(d, W // 2, my + mh + 46, "librescoot.org", px=MINIMAL["url_px"], anchor="ma")
     else:
         fh = min(MINIMAL["flame_h"], int(H * 0.8))
-        gimg = Image.open(FLAME_GLOW).convert("RGBA")
+        gimg = artwork(FLAME_GLOW)
         fw = round(fh * gimg.width / gimg.height)
         draw_flame_glow(img, (W - fw) // 2, 54, fh)
         wh = MINIMAL["wordmark_h"]
-        wm = Image.open(WORDMARK_ONLY).convert("RGBA")
+        wm = artwork(WORDMARK_ONLY)
         ww = round(wh * wm.width / wm.height)
         draw_wordmark_only(img, (W - ww) // 2, 54 + fh + 44, wh)
         url_line(d, W // 2, 54 + fh + 44 + wh + 34, "librescoot.org",
@@ -313,7 +325,7 @@ def plate(spec):
     P = PLATE
     img, d = new_canvas(BG_PLATE)
     fh = P["wm_flame_h"]
-    fimg = Image.open(FLAME).convert("RGBA")
+    fimg = artwork(FLAME)
     fw = round(fh * fimg.width / fimg.height)
     draw_flame_watermark(img, W - fw + 60, H - fh + 110, fh, P["wm_op"])
 

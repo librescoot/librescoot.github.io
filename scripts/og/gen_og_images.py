@@ -11,6 +11,7 @@ fallback for pages without a card.
 """
 
 import glob
+import multiprocessing
 import os
 import re
 import sys
@@ -98,17 +99,23 @@ def classify(url):
     return (None, None)
 
 
-def emit(manifest, lang, keys, img, alt):
+def emit(jobs, manifest, lang, keys, layout, spec, alt):
+    """Queue one card for rendering and record it in the manifest."""
     rel = "/images/og/%s/%s.png" % (lang, out_name(keys[0]))
     dest = os.path.join(ROOT, rel.lstrip("/"))
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    img.convert("RGB").save(dest, optimize=True)
+    jobs.append((layout, spec, dest))
     for key in keys:
         manifest[lang][key] = {"image": rel, "width": 1200, "height": 630, "alt": alt}
     return rel
 
 
-def news_cards(manifest):
+def render(job):
+    layout, spec, dest = job
+    getattr(C, layout)(spec).convert("RGB").save(dest, optimize=True)
+
+
+def news_cards(jobs, manifest):
     n = 0
     for lang in ("de", "en"):
         for f in sorted(glob.glob(os.path.join(ROOT, "_news", lang, "*.md"))):
@@ -126,12 +133,12 @@ def news_cards(manifest):
             media = os.path.join(ROOT, img_rel.lstrip("/")) if img_rel else None
             if media and os.path.exists(media):
                 spec["media"] = media
-                card = C.shot(spec)
+                layout = "shot"
                 alt = fm.get("image_alt") or fm["title"]
             else:
-                card = C.plate(spec)
+                layout = "plate"
                 alt = fm["title"]
-            emit(manifest, lang, [url], card, alt)
+            emit(jobs, manifest, lang, [url], layout, spec, alt)
             n += 1
     return n
 
@@ -147,7 +154,7 @@ def page_keys(lang, rel, fm):
     return list(dict.fromkeys(keys))
 
 
-def page_cards(manifest):
+def page_cards(jobs, manifest):
     en = ["index.html", "news.html", "changelog.html", "integrations/index.html",
           "screenshots/index.html"]
     de = ["de/" + p for p in en]
@@ -177,15 +184,15 @@ def page_cards(manifest):
         if kind == "home":
             spec = dict(HERO_COPY[lang])
             spec["url"] = site_url(lang, "/")
-            card = C.hero(spec)
+            layout = "hero"
             alt = "Librescoot flame logo and wordmark"
         else:
             over = over[lang] if isinstance(over, dict) else over
             spec = dict(kicker=over, title=fm.get("title", "Librescoot"),
                         sub=fm.get("description"), url=site_url(lang, url))
-            card = C.plate(spec)
+            layout = "plate"
             alt = fm.get("title", "Librescoot")
-        emit(manifest, lang, keys, card, alt)
+        emit(jobs, manifest, lang, keys, layout, spec, alt)
         n += 1
     return n
 
@@ -193,8 +200,12 @@ def page_cards(manifest):
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     manifest = {"de": {}, "en": {}}
-    n_news = news_cards(manifest)
-    n_pages = page_cards(manifest)
+    jobs = []
+    n_news = news_cards(jobs, manifest)
+    n_pages = page_cards(jobs, manifest)
+    C.prepare_fonts()
+    with multiprocessing.Pool() as pool:
+        pool.map(render, jobs, chunksize=8)
     C.minimal("mark").convert("RGB").save(DEFAULT_IMG, optimize=True)
     with open(DATA, "w", encoding="utf-8") as fh:
         yaml.safe_dump(manifest, fh, allow_unicode=True, sort_keys=True)
