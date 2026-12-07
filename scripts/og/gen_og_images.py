@@ -34,6 +34,7 @@ LABEL = {
     "integrations": {"de": "Integrationen", "en": "Integrations"},
     "news-index": {"de": "News", "en": "News"},
     "screenshots": {"de": "Screenshots", "en": "Screenshots"},
+    "brand": {"de": "Markenmaterial", "en": "Brand assets"},
     "changelog": {"de": "Changelog", "en": "Changelog"},
 }
 
@@ -96,6 +97,8 @@ def classify(url):
         return ("integrations", LABEL["integrations"])
     if url.startswith("/screenshots/"):
         return ("screenshots", LABEL["screenshots"])
+    if url.startswith("/brand/"):
+        return ("brand", LABEL["brand"])
     return (None, None)
 
 
@@ -156,7 +159,7 @@ def page_keys(lang, rel, fm):
 
 def page_cards(jobs, manifest):
     en = ["index.html", "news.html", "changelog.html", "integrations/index.html",
-          "screenshots/index.html"]
+          "screenshots/index.html", "brand/index.html"]
     de = ["de/" + p for p in en]
     for tree, lang in (("handbook", "en"), ("docs", "en"), ("de/handbook", "de"), ("de/docs", "de")):
         base = os.path.join(ROOT, tree)

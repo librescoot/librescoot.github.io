@@ -1,0 +1,17 @@
+{%- comment -%}
+  One downloadable asset: a preview on a dark or light tile plus file links.
+  Params: id, title, alt, preview, surface (dark|light), svg, png, png_size,
+  extra_svg, extra_label, and body for an optional sentence under the links.
+{%- endcomment -%}
+<div class="brand-asset" id="{{ include.id }}">
+    <div class="brand-preview brand-preview-{{ include.surface | default: 'dark' }}">
+        <img src="{{ include.preview }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+    </div>
+    <h3>{{ include.title }}</h3>
+    <p class="brand-downloads">
+        {% if include.svg %}<a href="{{ include.svg }}" download>SVG</a>{% endif %}
+        {% if include.png %}<a href="{{ include.png }}" download>PNG{% if include.png_size %} ({{ include.png_size }}){% endif %}</a>{% endif %}
+        {% if include.extra_svg %}<a href="{{ include.extra_svg }}" download>{{ include.extra_label }}</a>{% endif %}
+    </p>
+    {% if include.body %}<p>{{ include.body }}</p>{% endif %}
+</div>

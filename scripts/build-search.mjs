@@ -21,7 +21,7 @@ for await (const file of htmlFiles(site)) {
   const pathname = relative.replace(/^en\//, '');
   const version = pathname.match(/^docs\/(dev|\d+\.\d+)\//)?.[1];
   const section = version ? 'docs' : pathname.startsWith('handbook/') ? 'handbook' : 'site';
-  if (!version && !/^(?:index\.html|(?:handbook|news|integrations|garages|screenshots|privacy)\/|changelog\.html)/.test(pathname)) continue;
+  if (!version && !/^(?:index\.html|(?:handbook|news|integrations|garages|screenshots|brand|privacy)\/|changelog\.html)/.test(pathname)) continue;
   const html = await readFile(file, 'utf8');
   if (html.includes('class="i18n-fallback"') || /<meta[^>]*http-equiv=["']?refresh/i.test(html)) continue;
   const main = html.match(/<main\b[^>]*>/i);

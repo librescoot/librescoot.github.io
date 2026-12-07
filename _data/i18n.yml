@@ -56,6 +56,7 @@ en:
     documentation: Documentation
     integrations: Integrations
     screenshots: Screenshots
+    brand: Brand assets
     changelog: Changelog
     reference: Tech Reference
     licenses: Licenses
@@ -177,6 +178,7 @@ de:
     documentation: Dokumentation
     integrations: Integrationen
     screenshots: Screenshots
+    brand: Logos und Markenmaterial
     changelog: Changelog
     reference: Technische Referenz
     licenses: Lizenzen
