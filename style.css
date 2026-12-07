@@ -872,6 +872,27 @@ code {
     margin-left: 0.75rem;
 }
 
+.brand-figure {
+    margin: 1.5rem 0;
+}
+
+.brand-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+}
+
+.brand-figure-narrow {
+    max-width: 480px;
+}
+
+.brand-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
 .brand-swatches {
     display: flex;
     flex-wrap: wrap;

@@ -1,0 +1,16 @@
+<svg width="480" height="340" viewBox="-110 -60 480 340" xmlns="http://www.w3.org/2000/svg">
+<rect x="-110" y="-60" width="480" height="340" fill="#1A1C1E"/>
+<path d="M0 37C0 16.565 16.565 0 37 0L219 0C239.435 0 256 16.565 256 37L256 219C256 239.435 239.435 256 219 256L37 256C16.565 256 0 239.435 0 219L0 37Z" fill="#000000"/>
+<path d="M207 231.36C207 238.885 171.071 244.985 126.75 244.985C82.429 244.985 46.5 238.885 46.5 231.36C46.5 223.835 82.429 217.735 126.75 217.735C171.071 217.735 207 223.835 207 231.36Z" fill="url(#ig0)" opacity="0.5"/>
+<path d="M79.922 118.919C74.028 111.98 69.985 110.04 62.331 107.745C71.927 125.277 58.627 131.005 58.627 147.451C58.627 236.487 184.585 248.467 197.504 155.832C199.006 145.065 195.594 134.799 191.949 124.507C188.139 135.816 184.713 135.585 179.913 131.62C189.966 108.07 182.885 96.74 179.913 79.213C175.948 87.067 173.455 94.764 166.951 95.38C162.556 95.38 161.643 89.793 163.248 86.999C165.754 82.635 165.073 77.854 164.384 75.236C162.556 68.299 158.356 59.843 149.36 56.941C151.821 62.519 153.648 77.779 143.826 76.855C116.416 71.999 137.887 37.315 153.063 27.142C117.89 32.268 96.4 67.961 103.854 103.089C94.298 92.706 89.849 87.296 79.922 79.213C86.533 92.511 92.182 107.474 79.922 118.919Z" fill="url(#ig1)"/>
+<defs>
+<radialGradient id="ig0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(80.25 0 0 13.625 126.75 231.36)"><stop offset="0.106" stop-color="#3DF8FF"/><stop offset="1" stop-color="#3DF8FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="ig1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0 -66.415 85.105 0 128.247 183.165)"><stop offset="0.226" stop-color="#FFFFFF"/><stop offset="0.491" stop-color="#A0FCFF"/><stop offset="1" stop-color="#38F8FF"/></radialGradient>
+</defs>
+
+<path d="M285 27.142V219.982M277 27.142H293M277 219.982H293" stroke="#FF5CA8" stroke-width="2"/><text x="297" y="130.562" text-anchor="start" font-family="Abel, sans-serif" font-size="22" fill="#FF5CA8">75 %</text>
+<path d="M58.627 -20H197.86700000000002M58.627 -28V-12M197.86700000000002 -28V-12" stroke="#FF5CA8" stroke-width="2"/><text x="128.247" y="-34" text-anchor="middle" font-family="Abel, sans-serif" font-size="22" fill="#FF5CA8">54 %</text>
+<path d="M0 37A37 37 0 0 1 37 0" stroke="#FF5CA8" stroke-width="3" fill="none"/>
+<text x="-12" y="22" text-anchor="end" font-family="Abel, sans-serif" font-size="22" fill="#FF5CA8">r 14.5 %</text>
+<path d="M128.25 0V256" stroke="#FF5CA8" stroke-width="1" stroke-dasharray="6 6" opacity="0.7"/>
+</svg>

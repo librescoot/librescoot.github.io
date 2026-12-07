@@ -159,7 +159,7 @@ def page_keys(lang, rel, fm):
 
 def page_cards(jobs, manifest):
     en = ["index.html", "news.html", "changelog.html", "integrations/index.html",
-          "screenshots/index.html", "brand/index.html"]
+          "screenshots/index.html", "brand/index.html", "brand/guide/index.html"]
     de = ["de/" + p for p in en]
     for tree, lang in (("handbook", "en"), ("docs", "en"), ("de/handbook", "de"), ("de/docs", "de")):
         base = os.path.join(ROOT, tree)
