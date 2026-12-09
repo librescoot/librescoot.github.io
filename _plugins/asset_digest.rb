@@ -11,6 +11,7 @@ ASSETS = [
   "fonts/fonts.css",
   "js/lucide.min.js",
   "js/lottie.min.js",
+  "images/boot-animation.json",
   "js/marked.min.js",
 ].freeze
 
