@@ -1581,6 +1581,10 @@ main > .section-news ~ .section:nth-child(odd) {
     margin: 0 auto 2rem;
 }
 
+.news-screenshot-wide {
+    width: 100%;
+}
+
 .news-screenshot-button {
     position: relative;
     display: block;
