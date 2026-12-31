@@ -24,9 +24,11 @@ Angefangen hat es mit aufgeschraubten Rollern, einer App über Bluetooth und ein
 
 Auch die Umwege kommen vor, zum Beispiel beim Auslesen der Akkus und bei der 12-V-Batterie.
 
-## Ansehen
+## Ansehen und nachlesen
 
 Die [Aufzeichnung auf media.ccc.de](https://media.ccc.de/v/40c3-3306-der-roller-der-uns-versprochen-wurde) dauert 41 Minuten. Neben dem deutschen Original gibt es Tonspuren mit der Verdolmetschung ins Englische und ins brasilianische Portugiesisch. Die Folien und eine Beschreibung gibt es im [Fahrplan des 40C3](https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/40c3-3306-der-roller-der-uns-versprochen-wurde/).
+
+Beim SPIEGEL hat Torsten Kleinz über den Vortrag und das Projekt geschrieben: [Wie Hacker einem E-Scooter neues Leben einhauchten](https://www.spiegel.de/netzwelt/gadgets/unu-scooter-beim-40c3-wie-hacker-einem-e-scooter-neues-leben-einhauchten-a-786be6b1-8f46-4d84-b31f-1facc537a616).
 
 ## Mitmachen
 

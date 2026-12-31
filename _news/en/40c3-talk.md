@@ -24,9 +24,11 @@ It started with a few opened-up scooters, a Bluetooth app and a custom dashboard
 
 The detours are in there too, such as reading data from the batteries and the trouble with the 12 V battery.
 
-## Watch it
+## Watch and read
 
 The [recording on media.ccc.de](https://media.ccc.de/v/40c3-3306-der-roller-der-uns-versprochen-wurde) runs 41 minutes. The talk was given in German, and the recording includes audio tracks with the English and Brazilian Portuguese interpretation. The slides are in the [40C3 schedule](https://fahrplan.events.ccc.de/congress/2026/fahrplan/event/40c3-3306-der-roller-der-uns-versprochen-wurde/).
+
+Torsten Kleinz wrote about the talk and the project for DER SPIEGEL: [Wie Hacker einem E-Scooter neues Leben einhauchten](https://www.spiegel.de/netzwelt/gadgets/unu-scooter-beim-40c3-wie-hacker-einem-e-scooter-neues-leben-einhauchten-a-786be6b1-8f46-4d84-b31f-1facc537a616) (in German).
 
 ## Get involved
 
