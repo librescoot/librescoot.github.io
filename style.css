@@ -1800,6 +1800,47 @@ main > .section-news ~ .section:nth-child(odd) {
     margin: 0 0 1rem 1.25rem;
 }
 
+.news-post-body .warning-box {
+    margin-top: 0;
+}
+
+.news-post-body blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 0 0 1.25rem;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+.news-post-body blockquote p {
+    margin-bottom: 0.5rem;
+}
+
+.news-post-body blockquote p:last-child {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.news-post-body table {
+    border-collapse: collapse;
+    display: block;
+    font-size: 0.95rem;
+    margin: 0 0 1.25rem;
+    overflow-x: auto;
+}
+
+.news-post-body th,
+.news-post-body td {
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    min-width: 9rem;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.news-post-body th {
+    color: var(--text-primary);
+}
+
 /* --- FOOTER --- */
 
 .footer {
