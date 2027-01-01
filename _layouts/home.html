@@ -32,6 +32,14 @@
             path: '/images/boot-animation.json?v={{ site.data.asset_digests['images/boot-animation.json'] }}'
         });
 
+        // WebKit clips the glow to the shape's bounding box with edgeMode="duplicate".
+        // Lottie resets this attribute whenever it animates the blur radius.
+        anim.addEventListener('drawnFrame', function() {
+            bootAnimEl.querySelectorAll('feGaussianBlur[edgeMode="duplicate"]').forEach(function(blur) {
+                blur.setAttribute('edgeMode', 'none');
+            });
+        });
+
         setTimeout(function() {
             lowerDot.classList.add('dbc-dot-green');
         }, 250);
