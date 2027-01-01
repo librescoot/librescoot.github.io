@@ -2,7 +2,7 @@
 lang: de
 title: "Verliert mein Roller mit Librescoot die Betriebserlaubnis?"
 permalink: /news/betriebserlaubnis/
-date: 2027-01-01 02:45:00 +0100
+date: 2027-01-01
 published: true
 summary: "Was § 19 StVZO, EU-Recht und Gerichte zu geänderter Software am Roller sagen, mit Zitaten aus den Originaltexten."
 icon: scale
